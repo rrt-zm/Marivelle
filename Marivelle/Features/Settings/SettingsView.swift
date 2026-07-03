@@ -5,6 +5,7 @@ struct SettingsView: View {
     @Environment(AppRouter.self) private var router
 
     @State private var showResetConfirm = false
+    @State private var showPrivacy = false
 
     private var palette: Palette { Palettes.byId(services.store.equipped.paletteId) }
 
@@ -61,6 +62,10 @@ struct SettingsView: View {
                                 router.showOnboarding = true
                             }
                             divider
+                            actionRow("Privacy Policy", symbol: "hand.raised.fill") {
+                                showPrivacy = true
+                            }
+                            divider
                             actionRow("Reset All Progress", symbol: "trash.fill", destructive: true) {
                                 showResetConfirm = true
                             }
@@ -87,6 +92,9 @@ struct SettingsView: View {
             }
         }
         .environment(\.palette, palette)
+        .sheet(isPresented: $showPrivacy) {
+            PrivacyPolicyView()
+        }
         .alert("Reset all progress?", isPresented: $showResetConfirm) {
             Button("Cancel", role: .cancel) {}
             Button("Reset", role: .destructive) {

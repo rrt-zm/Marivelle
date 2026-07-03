@@ -4,7 +4,7 @@ import SwiftUI
 struct MarivelleApp: App {
     var body: some Scene {
         WindowGroup {
-            RootView()
+            LaunchRouterView()
         }
     }
 }
